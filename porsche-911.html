@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porsche 911 – Průvodce generacemi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0c0c0e;
+    --bg2: #141416;
+    --bg3: #1c1c1f;
+    --card: #18181b;
+    --border: rgba(255,255,255,0.08);
+    --red: #e31c1c;
+    --red2: #ff3333;
+    --gold: #c9a84c;
+    --text: #f0f0f0;
+    --muted: #888;
+    --muted2: #555;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(12,12,14,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 18px;
+    letter-spacing: 0.04em;
+  }
+  .logo span { color: var(--red); }
+  nav { display: flex; gap: 4px; }
+  .nav-btn {
+    padding: 7px 16px; border-radius: 8px; border: none;
+    background: transparent; color: var(--muted);
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--text); background: var(--bg3); }
+  .nav-btn.active { color: var(--text); background: var(--bg3); }
+  .score-badge {
+    font-size: 13px; color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    padding: 6px 12px; border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.2);
+    font-weight: 600;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ===== HOME ===== */
+  .hero {
+    padding: 64px 24px 40px;
+    text-align: center;
+    max-width: 700px; margin: 0 auto;
+  }
+  .hero-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--red);
+    background: rgba(227,28,28,0.1);
+    padding: 5px 12px; border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: normal; color: var(--red); }
+  .hero p {
+    color: var(--muted); font-size: 16px; line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px; font-weight: 700; color: var(--text);
+    display: block;
+  }
+  .stat-lbl { font-size: 12px; color: var(--muted); }
+
+  /* ===== GENERATION GRID ===== */
+  .section-header {
+    padding: 40px 24px 20px;
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .section-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px; font-weight: 600;
+  }
+  .section-header span { color: var(--muted); font-size: 14px; }
+
+  .gen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px; padding: 0 24px 60px;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .gen-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .gen-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .gen-card-img {
+    width: 100%; height: 180px;
+    background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .gen-card-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.6));
+  }
+  .gen-badge {
+    position: absolute; top: 12px; left: 12px; z-index: 1;
+    background: var(--red);
+    color: #fff; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 8px; border-radius: 6px;
+  }
+  .gen-badge.last-air { background: var(--gold); color: #000; }
+  .gen-badge.first { background: #2563eb; }
+
+  .gen-card-body { padding: 16px 18px 18px; }
+  .gen-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px; font-weight: 700; margin-bottom: 4px;
+  }
+  .gen-years { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+  .gen-specs {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 14px;
+  }
+  .gen-spec { background: var(--bg3); border-radius: 8px; padding: 8px 10px; }
+  .gen-spec-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .gen-spec-val { font-size: 14px; font-weight: 600; color: var(--text); }
+
+  .gen-models {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .model-chip {
+    font-size: 11px; padding: 3px 8px; border-radius: 20px;
+    background: rgba(255,255,255,0.06);
+    color: var(--muted); border: 1px solid var(--border);
+  }
+
+  /* ===== DETAIL VIEW ===== */
+  .back-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: none; border: none;
+    color: var(--muted); font-size: 14px; cursor: pointer;
+    padding: 20px 24px 0;
+    font-family: 'Inter', sans-serif;
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--text); }
+
+  .detail-hero {
+    padding: 24px 24px 32px;
+    max-width: 1000px; margin: 0 auto;
+  }
+  .detail-hero-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    margin-bottom: 24px;
+  }
+  .detail-gen-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 6px;
+  }
+  .detail-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 5vw, 42px); font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .detail-years { color: var(--muted); font-size: 15px; }
+  .detail-icon { font-size: 64px; }
+
+  .detail-tabs {
+    display: flex; gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+    padding: 0 24px;
+    max-width: 1000px; margin-left: auto; margin-right: auto;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 10px 16px; font-size: 14px; font-weight: 500;
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--red); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  .detail-content {
+    max-width: 1000px; margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px; margin-bottom: 28px;
+  }
+  .spec-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .spec-card-icon { font-size: 20px; margin-bottom: 8px; }
+  .spec-card-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+  .spec-card-val { font-size: 18px; font-weight: 700; }
+  .spec-card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .history-text {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    line-height: 1.8; color: #d0d0d0; font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .history-text h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px; font-weight: 600;
+    margin-bottom: 12px; color: var(--text);
+  }
+
+  .fact-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .fact-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+    font-size: 14px; line-height: 1.6;
+  }
+  .fact-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  .model-list { display: flex; flex-direction: column; gap: 12px; }
+  .model-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px;
+  }
+  .model-item-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px; font-weight: 700; margin-bottom: 6px;
+  }
+  .model-item-desc { font-size: 14px; color: #bbb; line-height: 1.6; margin-bottom: 10px; }
+  .model-item-specs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .spec-tag {
+    font-size: 12px; padding: 4px 10px; border-radius: 20px;
+    background: rgba(227,28,28,0.1);
+    color: #ff8080; border: 1px solid rgba(227,28,28,0.2);
+  }
+  .spec-tag.gold {
+    background: rgba(201,168,76,0.1);
+    color: var(--gold); border-color: rgba(201,168,76,0.2);
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-wrap {
+    max-width: 700px; margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+  .quiz-start {
+    text-align: center; padding: 40px 0;
+  }
+  .quiz-start h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px; font-weight: 700; margin-bottom: 12px;
+  }
+  .quiz-start p {
+    color: var(--muted); font-size: 15px; line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .btn-primary {
+    background: var(--red); color: #fff;
+    border: none; border-radius: 12px;
+    padding: 14px 32px; font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--red2); transform: translateY(-1px); }
+  .btn-primary:active { transform: none; }
+
+  .quiz-progress {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+  }
+  .progress-bar {
+    flex: 1; height: 4px; background: var(--bg3);
+    border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--red);
+    border-radius: 2px; transition: width 0.4s ease;
+  }
+  .progress-text { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  .quiz-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+    margin-bottom: 20px;
+  }
+  .quiz-cat {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 12px;
+  }
+  .quiz-q {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px; font-weight: 600;
+    line-height: 1.4; margin-bottom: 24px;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    padding: 14px 18px; border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg3); color: var(--text);
+    font-size: 15px; cursor: pointer;
+    text-align: left; font-family: 'Inter', sans-serif;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .quiz-option:hover:not(:disabled) { border-color: rgba(255,255,255,0.2); background: var(--bg2); }
+  .quiz-option.correct { border-color: #22c55e; background: rgba(34,197,94,0.1); color: #4ade80; }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(227,28,28,0.1); color: #ff8080; }
+  .quiz-option:disabled { cursor: default; }
+  .opt-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .quiz-option.correct .opt-letter { background: rgba(34,197,94,0.2); }
+  .quiz-option.wrong .opt-letter { background: rgba(227,28,28,0.2); }
+
+  .quiz-explain {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+    font-size: 14px; color: #bbb; line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .quiz-explain strong { color: var(--text); }
+
+  .btn-next {
+    width: 100%;
+    background: var(--bg3); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px; font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-next:hover { border-color: rgba(255,255,255,0.2); }
+
+  /* results */
+  .quiz-results { text-align: center; }
+  .result-icon { font-size: 64px; margin-bottom: 16px; }
+  .result-score {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 56px; font-weight: 900;
+    color: var(--text); margin-bottom: 4px;
+  }
+  .result-score span { color: var(--red); }
+  .result-label { font-size: 18px; color: var(--muted); margin-bottom: 8px; }
+  .result-msg { font-size: 15px; color: #bbb; margin-bottom: 32px; line-height: 1.7; }
+  .result-breakdown {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px; margin-bottom: 32px;
+  }
+  .rb-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+  }
+  .rb-num { font-size: 24px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+  .rb-num.green { color: #4ade80; }
+  .rb-num.red { color: #f87171; }
+  .rb-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .result-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .gen-grid { grid-template-columns: 1fr; }
+    .specs-grid { grid-template-columns: 1fr 1fr; }
+    .result-breakdown { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PORSCHE <span>911</span></div>
+  <nav>
+    <button class="nav-btn active" onclick="showScreen('learn')">Generace</button>
+    <button class="nav-btn" onclick="showScreen('quiz')">Kvíz</button>
+  </nav>
+  <div class="score-badge" id="score-badge">🏆 0 bodů</div>
+</header>
+
+<!-- LEARN SCREEN -->
+<div id="screen-learn" class="screen active">
+  <div class="hero">
+    <div class="hero-label">Vzdělávací aplikace</div>
+    <h1>Porsche <em>911</em></h1>
+    <p>Od původního vzduchového chlazení po moderní biturbo – prozkoumejte každou generaci slavné sportovní ikony z Zuffenhausenu.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">8</span><span class="stat-lbl">Generací</span></div>
+      <div class="stat"><span class="stat-num">60+</span><span class="stat-lbl">Let výroby</span></div>
+      <div class="stat"><span class="stat-num">30+</span><span class="stat-lbl">Modelů</span></div>
+      <div class="stat"><span class="stat-num">800+</span><span class="stat-lbl">HP (GT2 RS)</span></div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Generace</h2>
+    <span>klikněte pro detail</span>
+  </div>
+
+  <div class="gen-grid" id="gen-grid"></div>
+</div>
+
+<!-- DETAIL SCREEN -->
+<div id="screen-detail" class="screen">
+  <button class="back-btn" onclick="showScreen('learn')">← Zpět na přehled</button>
+  <div id="detail-content"></div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-wrap">
+    <div id="quiz-start" class="quiz-start">
+      <div style="font-size:56px;margin-bottom:16px">🏁</div>
+      <h2>Kvíz – Porsche 911</h2>
+      <p>Otestujte svoje znalosti o generacích, technických specifikacích a historii Porsche 911. Kvíz obsahuje 15 otázek.</p>
+      <button class="btn-primary" onclick="startQuiz()">Spustit kvíz</button>
+    </div>
+    <div id="quiz-game" style="display:none"></div>
+    <div id="quiz-results" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+// ========== DATA ==========
+const GENERATIONS = [
+  {
+    id: 0,
+    name: "901 / 911",
+    years: "1963–1973",
+    icon: "🏎️",
+    badge: "Original",
+    badgeClass: "first",
+    engine: "Vzduchový boxer-6",
+    displacement: "2.0 – 2.4 L",
+    power: "130 – 190 hp",
+    weight: "1 080 kg",
+    topSpeed: "220 km/h",
+    zeroToHundred: "7.0 s",
+    drivetrain: "RWD",
+    cooling: "Vzduch",
+    history: `<h3>Zrod legendy</h3>
+Porsche 911 vznikl jako nástupce úspěšného 356. Designér Ferdinand „Butzi" Porsche vytvořil ikonický tvar, který přetrvává dodnes. Původně se vůz jmenoval 901, ale Peugeot si nárokoval tříciferná označení se středovou nulou – Porsche proto přejmenoval model na 911.
+
+<h3>Technické inovace</h3>
+Vzduchový plochý šestivalec umístěný za zadní nápravou byl přelomový. Motor byl výrazně pokročilejší než u předchůdce. Verze Carrera RS 2.7 z roku 1972 je dnes jedním z nejcennějších Porsche vůbec.`,
+    facts: [
+      { icon: "📛", text: "Původní název 901 musel být změněn na 911 kvůli patentu Peugeot na třímístná čísla se středovou nulou." },
+      { icon: "⚙️", text: "Boxer šestivalec s vzduchovým chlazením a zadním umístěním – ikonická konfigurace, která přetrvala desetiletí." },
+      { icon: "🏆", text: "Carrera RS 2.7 (1972) je nejžádanějším klasickým Porsche na aukcích – ceny překračují miliony eur." },
+      { icon: "🔧", text: "Výkon rostl od 130 hp (2.0 S) až na 190 hp v závodní Carrera RS." },
+    ],
+    models: [
+      { name: "911 / 911 S", desc: "Základní model s 2.0 L motorem, tehdy revoluční sportovní vůz střední třídy.", specs: ["130 hp", "2.0 L", "RWD"] },
+      { name: "911 T / E", desc: "Různé úrovně výbavy: T (touring/základní), E (einspritzung – vstřikování).", specs: ["125–140 hp", "2.2–2.4 L"] },
+      { name: "Carrera RS 2.7", desc: "Homologační závodní speciál s 210 hp, lehčí karoserií a slavným „kachním ocasem".", specs: ["210 hp", "2.7 L", "900 kg", goldTag("Ikona")] },
+    ]
+  },
+  {
+    id: 1,
+    name: "G-Serie (930)",
+    years: "1973–1989",
+    icon: "🚗",
+    badge: "Turbo éra",
+    badgeClass: "",
+    engine: "Vzduchový boxer-6",
+    displacement: "2.7 – 3.3 L",
+    power: "150 – 330 hp",
+    weight: "1 120 kg",
+    topSpeed: "260 km/h",
+    zeroToHundred: "5.4 s",
+    drivetrain: "RWD",
+    cooling: "Vzduch",
+    history: `<h3>G-Serie: Nejdelší generace</h3>
+G-Serie je nejdéle vyráběnou generací 911. Do produkce se dostala v roce 1973 a vydržela až do roku 1989. Poznáte ji snadno podle gumových nárazníků (požadavky USA), které ji oddělují od původní „svíčkové" řady.
+
+<h3>Zrození Turba</h3>
+V roce 1974 byl představen 911 Turbo (interně 930) s 3.0 L turbo motorem a 260 hp. Bylo to tehdy nejrychlejší produkční auto. Turbo mělo pověst zákeřného ovládání – náhlý příval točivého momentu turba způsoboval přetáčivost.`,
+    facts: [
+      { icon: "💨", text: "911 Turbo (930) byl v roce 1975 nejrychlejším produkčním autem na světě – 0–100 za 5.4 s." },
+      { icon: "🐋", text: "Turbo dostalo přezdívku 'velrybí ocas' (whale tail) kvůli masivnímu zadnímu spoileru." },
+      { icon: "⚠️", text: "Turbo 930 bylo notoricky těžko zvladatelné – turbolag způsoboval nebezpečné přetáčení." },
+      { icon: "🇺🇸", text: "Gumové nárazníky G-Serie byly reakcí na americké bezpečnostní normy z roku 1974." },
+    ],
+    models: [
+      { name: "911 Carrera 3.0 / 3.2", desc: "Výkonnostní vrchol atmosferické řady. Verze 3.2 Carrera z 1984 dala 231 hp a vynikající ovladatelnost.", specs: ["200–231 hp", "3.0–3.2 L"] },
+      { name: "911 SC", desc: "Nejprodávanější model G-Serie, vyvážený a spolehlivý, oblíbený dodnes.", specs: ["204 hp", "3.0 L"] },
+      { name: "911 Turbo (930)", desc: "Legenda s turbodiagem. Motor 3.3 L, 330 hp, pověst zákeřného stroje. Jeden z nejžádanějších klasiků.", specs: ["330 hp", "3.3 L turbo", goldTag("Legenda")] },
+    ]
+  },
+  {
+    id: 2,
+    name: "964",
+    years: "1989–1994",
+    icon: "🏁",
+    badge: "AWD debut",
+    badgeClass: "",
+    engine: "Vzduchový boxer-6",
+    displacement: "3.6 L",
+    power: "247 – 385 hp",
+    weight: "1 350 kg",
+    topSpeed: "270 km/h",
+    zeroToHundred: "5.7 s",
+    drivetrain: "RWD / AWD",
+    cooling: "Vzduch",
+    history: `<h3>Modernizace s tradicí</h3>
+964 přinesl zásadní technologické novinky při zachování ikonického tvaru. Přišel pohon všech čtyř kol (Carrera 4), ABS, airbag a poloautomatická převodovka Tiptronic.
+
+<h3>Závodní pokračování</h3>
+964 RS přinesl závodní DNA zpět do silniční produkce. Verze Turbo 3.6 a Turbo S nabídly výkon až 385 hp, což z nich dělalo ultimátní silniční výkon té doby.`,
+    facts: [
+      { icon: "4️⃣", text: "Carrera 4 (C4) byl první sériový 911 s pohonem všech kol – představen na CES 1989." },
+      { icon: "🛑", text: "První 911 s ABS – velký bezpečnostní posun oproti předchozím generacím." },
+      { icon: "🤖", text: "Tiptronic – první automatizovaná převodovka v 911, určená pro pohodlnější jízdu." },
+      { icon: "💨", text: "Turbo 3.6 S produkoval 385 hp a byl jedním z nejvýkonnějších produkčních aut světa." },
+    ],
+    models: [
+      { name: "Carrera 2 / Carrera 4", desc: "Základ generace. C4 s pohonem všech kol byl průlomový. C2 si zachoval čistou RWD dynamiku.", specs: ["247 hp", "3.6 L", "RWD/AWD"] },
+      { name: "964 RS", desc: "Odlehčená závodní verze pro homologaci – neizolovaný interiér, výkonnější motor.", specs: ["260 hp", "3.6 L", "1 230 kg"] },
+      { name: "Turbo 3.6 / Turbo S", desc: "Vrchol generace. 385 hp ve verzi S, dvojité turbo, nezaměnitelný vzhled.", specs: ["360–385 hp", "3.6 L Turbo", goldTag("Vrchol")] },
+    ]
+  },
+  {
+    id: 3,
+    name: "993",
+    years: "1994–1998",
+    icon: "⭐",
+    badge: "Poslední vzduch",
+    badgeClass: "last-air",
+    engine: "Vzduchový boxer-6",
+    displacement: "3.6 – 3.8 L",
+    power: "272 – 450 hp",
+    weight: "1 370 kg",
+    topSpeed: "290 km/h",
+    zeroToHundred: "4.5 s",
+    drivetrain: "RWD / AWD",
+    cooling: "Vzduch",
+    history: `<h3>Poslední vzduchový 911</h3>
+993 je milovaná jako poslední generace s vzduchovo-chlazeným motorem. Mezi nadšenci 911 platí za „nejpurštější" moderní verzi. Porsche ji chtělo zpočátku zrušit – tlak fanoušků a obchodní úspěch přesvědčily jinak.
+
+<h3>Dvojité turbo a revoluční Turbo</h3>
+993 Turbo bylo první sériové Porsche s biturbo motorem a pohonem všech čtyř kol kombinovaným s turbo – mimořádně ovladatelný a rychlý stroj.`,
+    facts: [
+      { icon: "🌬️", text: "Poslední sériový 911 se vzduchovým chlazením – od 996 přešlo Porsche na vodní chlazení." },
+      { icon: "❤️", text: "Nejoblíbenější generace mezi sběrateli a purifikátory 911. Ceny stále rostou." },
+      { icon: "🔀", text: "993 Turbo bylo první 911 Turbo s pohonem všech kol – dramaticky lepší trakce než 930." },
+      { icon: "💀", text: "GT2 měl 450 hp, RWD bez trakční kontroly – přezdívaný 'widowmaker' (vdovotvorec)." },
+    ],
+    models: [
+      { name: "Carrera / Carrera 4", desc: "Základní a AWD varianta. Revoluční nový zavěšení VarioRam pro lepší výkon v celém pásmu.", specs: ["272 hp", "3.6 L", "RWD/AWD"] },
+      { name: "Carrera S / 4S", desc: "Rozšířená karoserie z Turba, atmosferický motor. Ideální mix výkonu a ovladatelnosti.", specs: ["285 hp", "3.6 L", "Turbo karos."] },
+      { name: "993 Turbo", desc: "Biturbo, AWD, 408 hp. Jeden z nejlepších 911 všech dob – ovladatelný i při plném výkonu.", specs: ["408 hp", "3.6 L biturbo", "AWD", goldTag("Ikona generace")] },
+      { name: "GT2", desc: "RWD, 450 hp, bez TC – závodní okruhový stroj pro odvážné. Přezdívaný 'widowmaker'.", specs: ["450 hp", "3.6 L biturbo", "RWD", goldTag("Extrém")] },
+    ]
+  },
+  {
+    id: 4,
+    name: "996",
+    years: "1998–2004",
+    icon: "💧",
+    badge: "Vodní chlazení",
+    badgeClass: "first",
+    engine: "Vodní boxer-6",
+    displacement: "3.4 – 3.6 L",
+    power: "296 – 477 hp",
+    weight: "1 370 kg",
+    topSpeed: "305 km/h",
+    zeroToHundred: "4.2 s",
+    drivetrain: "RWD / AWD",
+    cooling: "Voda",
+    history: `<h3>Revoluce: vodní chlazení</h3>
+996 byl přelomový a kontroverzní zároveň. Přinesl první vodou chlazený motor v historii 911 – technicky pokrok, ale pro purifikátory hereze. Sdílené světlomety s Boxsterem vyvolaly vlnu kritiky.
+
+<h3>Technické problémy a slavné modely</h3>
+Motor M96 trpěl problémem s IMS ložiskem (intermediate shaft bearing), které mohlo způsobit selhání motoru. Přesto 996 GT3 a GT2 jsou závodní ikony své generace.`,
+    facts: [
+      { icon: "💧", text: "První vodou chlazený sériový 911 – konec 34leté tradice vzduchového chlazení." },
+      { icon: "👁️", text: "Kontroverzní 'smažená vejce' světlomety sdílené s Boxsterem – dodnes polarizují." },
+      { icon: "⚠️", text: "Motor M96 měl slabé IMS ložisko – doporučuje se preventivní výměna u ojetých kusů." },
+      { icon: "🏎️", text: "GT3 a GT2 jsou závodní ikony – základ pro Cup racing a závodní turnaje Porsche." },
+    ],
+    models: [
+      { name: "Carrera / Carrera 4", desc: "Základní verze s novým 3.4 L vodou chlazeným motorem. Lehčí a rychlejší než předchůdce.", specs: ["296–320 hp", "3.4–3.6 L"] },
+      { name: "Turbo", desc: "Biturbo 420 hp, AWD. Výkonový skok i oproti 993 Turbo.", specs: ["420 hp", "3.6 L biturbo", "AWD"] },
+      { name: "GT3", desc: "Závodní atmosferický stroj přímo ze Motorsport divize. Základ pro Cup závodění.", specs: ["360 hp", "3.6 L", "RWD", goldTag("Závodní DNA")] },
+      { name: "GT2", desc: "477 hp, RWD, biturbo – nejrychlejší produkční 911 své doby. Nástupce 993 GT2.", specs: ["477 hp", "3.6 L biturbo", "RWD"] },
+    ]
+  },
+  {
+    id: 5,
+    name: "997",
+    years: "2004–2012",
+    icon: "🔵",
+    badge: "Návrat k klasice",
+    badgeClass: "",
+    engine: "Vodní boxer-6",
+    displacement: "3.6 – 3.8 L",
+    power: "325 – 620 hp",
+    weight: "1 395 kg",
+    topSpeed: "330 km/h",
+    zeroToHundred: "3.5 s",
+    drivetrain: "RWD / AWD",
+    cooling: "Voda",
+    history: `<h3>Návrat k ikonickému tvaru</h3>
+997 byl vítán jako návrat k tradičnímu vzhledu 911. Kulaté světlomety nahradily kontroverzní design 996. Generace se dělí na 997.1 (2004–2008) a 997.2 (2008–2012) s přímým vstřikováním a vyšším výkonem.
+
+<h3>PDK a GT2 RS</h3>
+Faceliftem 997.2 přišlo PDK – Doppelkupplung, blesková dvouspojková převodovka. GT2 RS s 620 hp a 1 370 kg nastavil standard výkonu pro produkční 911.`,
+    facts: [
+      { icon: "🔵", text: "Kulaté světlomety se vrátily – odpověď Porsche na kritiku kontroverzního designu 996." },
+      { icon: "⚡", text: "PDK (Doppelkupplung) debutoval v 997.2 – rychlejší než manuál při výkonnostním jízdě." },
+      { icon: "🏆", text: "GT2 RS drží rekord pro produkční auta – 0–100 za 3.5 s, 330 km/h." },
+      { icon: "🏎️", text: "GT3 RS 4.0 s přirozeně sáním 500 hp je jeden z posledních 'čistých' atmosferických 911." },
+    ],
+    models: [
+      { name: "Carrera / Carrera S", desc: "3.6 nebo 3.8 L motor, nový design světlometů, výrazné zlepšení interiéru.", specs: ["325–355 hp", "3.6–3.8 L"] },
+      { name: "Turbo / Turbo S", desc: "Biturbo AWD systém s 500–530 hp. Jeden z nejrychlejších produkčních aut své doby.", specs: ["500–530 hp", "3.8 L biturbo", "AWD"] },
+      { name: "GT3 / GT3 RS", desc: "Atmosferický závodní stroj pro okruhy i silnice. GT3 RS 4.0 byl finálním mistrovským dílem.", specs: ["415–500 hp", "3.8–4.0 L", goldTag("Atmosferický spec.")] },
+      { name: "GT2 RS", desc: "620 hp, RWD, 1 370 kg – nejextrémnější sériový 911 té doby.", specs: ["620 hp", "3.6 L biturbo", "RWD", goldTag("Rekord")] },
+    ]
+  },
+  {
+    id: 6,
+    name: "991",
+    years: "2011–2019",
+    icon: "🚀",
+    badge: "Moderní éra",
+    badgeClass: "",
+    engine: "Vodní boxer-6",
+    displacement: "3.0 – 4.0 L",
+    power: "350 – 700 hp",
+    weight: "1 380 kg",
+    topSpeed: "340 km/h",
+    zeroToHundred: "2.8 s",
+    drivetrain: "RWD / AWD",
+    cooling: "Voda",
+    history: `<h3>Delší, širší, rychlejší</h3>
+991 přinesl prodloužený rozvor, elektrické řízení a u 991.2 přechod na turbomotory i v základních Carrerách. Puristé to kritizovali, výkon a hospodárnost se však výrazně zlepšily.
+
+<h3>GT2 RS – nürburgringový rekord</h3>
+991 GT2 RS s 700 hp překonal Nürburgring v čase 6:47 (nový světový rekord pro produkční auto). GT3 RS zůstal věrný přirozenému sání – umělecké dílo pro puristy.`,
+    facts: [
+      { icon: "📏", text: "991 má delší rozvor o 100 mm – lepší stabilita, ale kritika ztráty 'kompaktnosti'." },
+      { icon: "🌀", text: "V 991.2 přešly základní Carrera modely na biturbo – konec přirozeného sání v základní řadě." },
+      { icon: "🏁", text: "GT2 RS překonal Nürburgring za 6:47.3 – světový rekord pro produkční auto (2017)." },
+      { icon: "🎯", text: "991 R – limitovaná série bez PDK, pouze manuál. Ceny na trhu jsou 3× vyšší než nákupní cena." },
+    ],
+    models: [
+      { name: "Carrera / Carrera S (991.1)", desc: "Poslední přirozeně sané základní Carrery. Klasický charakter, výborná odezva motoru.", specs: ["350–400 hp", "3.4–3.8 L NA"] },
+      { name: "Carrera / 4S (991.2)", desc: "Biturbo motor 3.0 L – rychlejší, úspornější, ale jiný charakter než atmosferické verze.", specs: ["370–420 hp", "3.0 L biturbo"] },
+      { name: "GT3 / GT3 RS", desc: "Přirozené sání 4.0 L, 500 hp, závodní aerodynamika. Vítěz mnoha závodů 24h Le Mans.", specs: ["500 hp", "4.0 L NA", goldTag("Závodní ikona")] },
+      { name: "GT2 RS", desc: "700 hp, 1 470 kg, RWD – nejrychlejší sériový 911 v historii. Nürburgring rekord.", specs: ["700 hp", "3.8 L biturbo", "RWD", goldTag("Rekord Nürb.")] },
+    ]
+  },
+  {
+    id: 7,
+    name: "992",
+    years: "2019–současnost",
+    icon: "💎",
+    badge: "Aktuální",
+    badgeClass: "first",
+    engine: "Vodní boxer-6",
+    displacement: "3.0 – 4.0 L",
+    power: "379 – 800+ hp",
+    weight: "1 460 kg",
+    topSpeed: "340+ km/h",
+    zeroToHundred: "2.7 s",
+    drivetrain: "RWD / AWD",
+    cooling: "Voda",
+    history: `<h3>Nejmodernější 911</h3>
+992 přinesl sjednocenou širší karoserii pro všechny varianty, OLED světlomety a novou 8stupňovou PDK převodovku. Design je evolucí 991, ale technika je zcela nová.
+
+<h3>GT3 RS a Dakar</h3>
+GT3 RS s 525 hp a DRS křídlem dosahuje downforce přes 400 kg při vyšší rychlosti. Porsche 911 Dakar je off-roadový 911 s vyšším světlomety a terénními pneumatikami.`,
+    facts: [
+      { icon: "💎", text: "Standardní karoserie je pro všechny verze 992 o 45 mm širší – jednotná platforma." },
+      { icon: "🌈", text: "OLED zadní světla jsou propojená jedním svítidlem přes celou šířku auta." },
+      { icon: "🏔️", text: "911 Dakar – limitovaná edice pro off-road, 480 hp, 50 mm zdvih, terénní pneumatiky." },
+      { icon: "🏎️", text: "GT3 RS má aktivní DRS aeropackage – snižuje odpor na rovinkách, zvyšuje přítlak v zatáčkách." },
+    ],
+    models: [
+      { name: "Carrera / Carrera 4S", desc: "Základ generace. 3.0 L biturbo, 450 hp u S verzí, nová 8stupňová PDK.", specs: ["379–450 hp", "3.0 L biturbo"] },
+      { name: "Turbo S", desc: "AWD, 650 hp, 0–100 za 2.7 s – nejrychlejší standardní 992. Luxusní i extrémně rychlý.", specs: ["650 hp", "3.8 L biturbo", "AWD", goldTag("Vlajková loď")] },
+      { name: "GT3 / GT3 RS", desc: "4.0 L NA 510–525 hp. GT3 RS s aktivním DRS aerem – ultimátní okruhový 911.", specs: ["510–525 hp", "4.0 L NA", goldTag("Track weapon")] },
+      { name: "911 Dakar", desc: "Off-road 911. 480 hp, zvýšený podvozek, terénní pláště, limita 2 500 kusů.", specs: ["480 hp", "3.0 L biturbo", "AWD", goldTag("Limitovaná edice")] },
+    ]
+  }
+];
+
+function goldTag(text) { return `<gold>${text}</gold>`; }
+
+// ========== QUIZ DATA ==========
+const ALL_QUESTIONS = [
+  { cat: "Historie", q: "Proč byl přejmenován Porsche 901 na 911?", opts: ["Lepší zvuk jména", "Peugeot si nárokoval čísla se středovou nulou", "Interní rozhodnutí Porsche", "Nařízení německé vlády"], ans: 1, exp: "Peugeot měl patent na tříciferná čísla se středovou nulou. Porsche proto přejmenoval model z 901 na 911 před zahájením prodeje v roce 1964." },
+  { cat: "Motory", q: "Která generace 911 jako první přešla na vodní chlazení?", opts: ["993", "964", "996", "997"], ans: 2, exp: "996 (1998) byl první sériový 911 s vodou chlazeným motorem. Ukončil 34letou tradici vzduchového chlazení, které sahalo až k původnímu 911 z roku 1963." },
+  { cat: "Modely", q: "Přezdívka 'widowmaker' (vdovotvorec) patří kterému modelu?", opts: ["993 GT2", "996 GT3", "997 GT2 RS", "930 Turbo"], ans: 0, exp: "993 GT2 s 450 hp, zadním pohonem a bez trakční kontroly byl notoricky těžko zvladatelný. Přezdívka 'widowmaker' odkazuje na jeho zákeřné vlastnosti při přetáčení." },
+  { cat: "Generace", q: "Která generace je poslední se vzduchovým chlazením?", opts: ["964", "993", "G-Serie", "996"], ans: 1, exp: "993 (1994–1998) byl poslední generací 911 s vzduchovým chlazením. Je proto velmi ceněná sběrateli a puristy jako 'poslední pravý 911'." },
+  { cat: "Rekordy", q: "Který model 911 překonal Nürburgring za 6:47.3 a nastavil rekord pro produkční auto?", opts: ["991 GT3 RS", "991 GT2 RS", "997 GT2 RS", "992 GT3 RS"], ans: 1, exp: "991.2 GT2 RS s 700 hp překonal Nordschleife v čase 6:47.3 v roce 2017 a nastavil světový rekord pro produkční auto." },
+  { cat: "Technologie", q: "Co je PDK v kontextu Porsche 911?", opts: ["Systém řízení", "Dvouspojková převodovka", "Pohon všech kol", "Adaptivní odpružení"], ans: 1, exp: "PDK (Porsche Doppelkupplung) je dvouspojková automatizovaná převodovka. Debutovala v 997.2 a je rychlejší než manuální převodovka při závodní jízdě." },
+  { cat: "Historie", q: "Jaká je přezdívka zadního spoileru u 911 Turbo G-Serie?", opts: ["Kachní ocas", "Velrybí ocas", "Žraločí ploutev", "Šípový ocas"], ans: 1, exp: "Masivní zadní spoiler 911 Turbo (930) z generace G-Serie dostal přezdívku 'whale tail' (velrybí ocas). Starší Carrera RS 2.7 měla menší spoiler zvaný 'duck tail' (kachní ocas)." },
+  { cat: "Specifikace", q: "Kolik koní má 992 Turbo S?", opts: ["580 hp", "620 hp", "650 hp", "700 hp"], ans: 2, exp: "Porsche 992 Turbo S produkuje 650 hp z 3.8 L biturbo motoru a zrychlí z 0 na 100 km/h za 2.7 sekundy." },
+  { cat: "Generace", q: "Ve kterém roce byl poprvé představen pohon všech kol (AWD) v 911?", opts: ["1984", "1989", "1994", "1999"], ans: 1, exp: "Carrera 4 (964) byl poprvé představen v roce 1989 na CES (Consumer Electronics Show). Byl to první sériový 911 s pohonem všech čtyř kol." },
+  { cat: "Modely", q: "Který model 992 je navržen pro off-road jízdu?", opts: ["992 Safari", "992 Dakar", "992 Rallye", "992 Adventure"], ans: 1, exp: "Porsche 911 Dakar byl představen v roce 2022 jako limitovaná edice (2 500 kusů) určená pro off-road jízdu, pojmenovaná po vítězství Porsche v rally Dakar 1984." },
+  { cat: "Technologie", q: "Jaký problém trápil motor M96 v generaci 996?", opts: ["Přehřívání turbodmychadel", "Selhání IMS ložiska", "Praskliny v bloku motoru", "Poruchy vstřikovacích trysek"], ans: 1, exp: "Motor M96 v 996 měl konstrukční slabinu v ložisku středního hřídele (IMS – intermediate shaft bearing), které mohlo selhat a způsobit katastrofální selhání motoru." },
+  { cat: "Rekordy", q: "Který model 991 byl nabízen pouze s manuální převodovkou a stal se okamžitou klasikou?", opts: ["991 Speedster", "991 GT3 RS", "991 R", "991 Sport Classic"], ans: 2, exp: "991 R byl limitovaná edice (991 kusů) nabízená výhradně s manuální 6stupňovou převodovkou, bez PDK. Okamžitě se stala investiční klasikou." },
+  { cat: "Generace", q: "Designér Ferdinand 'Butzi' Porsche navrhl karoserii původního 911. Jak se jmenoval jeho otec?", opts: ["Ferry Porsche", "Ferdinand Piëch", "Hans Porsche", "Ernst Porsche"], ans: 0, exp: "Ferdinand 'Butzi' Porsche je synem Ferdinanda Antona Ernsta 'Ferry' Porsche, zakladatele automobilky Porsche. Ferry byl iniciátor vývoje 911 jako nástupce 356." },
+  { cat: "Specifikace", q: "Jaká je přibližná hmotnost základní G-Serie 911?", opts: ["900 kg", "1 020 kg", "1 120 kg", "1 250 kg"], ans: 2, exp: "G-Serie 911 vážila přibližně 1 120 kg (Carrera). Gumové nárazníky přidaly na hmotnosti oproti původnímu modelu." },
+  { cat: "Technologie", q: "Co znamená zkratka 'DRS' v kontextu Porsche 992 GT3 RS?", opts: ["Dynamický odpružovací systém", "Aktivní systém snížení odporu", "Dynamické regulační řízení", "Diferenciální řídicí systém"], ans: 1, exp: "DRS (Drag Reduction System) v 992 GT3 RS je aktivní aero systém, který snižuje aerodynamický odpor na rovinkách a zvyšuje přítlak v zatáčkách – podobně jako v F1." },
+];
+
+// ========== STATE ==========
+let totalScore = 0;
+let quizState = null;
+
+// ========== RENDER GENERATIONS ==========
+function renderGenGrid() {
+  const container = document.getElementById('gen-grid');
+  container.innerHTML = GENERATIONS.map(g => `
+    <div class="gen-card" onclick="showDetail(${g.id})">
+      <div class="gen-card-img">
+        <div class="gen-badge ${g.badgeClass}">${g.badge}</div>
+        ${g.icon}
+      </div>
+      <div class="gen-card-body">
+        <div class="gen-name">${g.name}</div>
+        <div class="gen-years">${g.years}</div>
+        <div class="gen-specs">
+          <div class="gen-spec">
+            <div class="gen-spec-lbl">Motor</div>
+            <div class="gen-spec-val">${g.displacement}</div>
+          </div>
+          <div class="gen-spec">
+            <div class="gen-spec-lbl">Výkon</div>
+            <div class="gen-spec-val">${g.power}</div>
+          </div>
+          <div class="gen-spec">
+            <div class="gen-spec-lbl">0–100</div>
+            <div class="gen-spec-val">${g.zeroToHundred}</div>
+          </div>
+          <div class="gen-spec">
+            <div class="gen-spec-lbl">Pohon</div>
+            <div class="gen-spec-val">${g.drivetrain}</div>
+          </div>
+        </div>
+        <div class="gen-models">
+          ${g.models.map(m => `<span class="model-chip">${m.name}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showDetail(id) {
+  const g = GENERATIONS[id];
+  const modelsHtml = g.models.map(m => {
+    const specsHtml = m.specs.map(s => {
+      if (typeof s === 'string' && s.startsWith('<gold>')) {
+        const label = s.replace('<gold>', '').replace('</gold>', '');
+        return `<span class="spec-tag gold">${label}</span>`;
+      }
+      return `<span class="spec-tag">${s}</span>`;
+    }).join('');
+    return `<div class="model-item">
+      <div class="model-item-name">${m.name}</div>
+      <div class="model-item-desc">${m.desc}</div>
+      <div class="model-item-specs">${specsHtml}</div>
+    </div>`;
+  }).join('');
+
+  const factsHtml = g.facts.map(f =>
+    `<li class="fact-item"><span class="fact-icon">${f.icon}</span><span>${f.text}</span></li>`
+  ).join('');
+
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-hero">
+      <div class="detail-hero-top">
+        <div>
+          <div class="detail-gen-label">Generace ${id + 1} / 8</div>
+          <div class="detail-title">${g.name}</div>
+          <div class="detail-years">${g.years} &nbsp;·&nbsp; ${g.cooling} chlazení</div>
+        </div>
+        <div class="detail-icon">${g.icon}</div>
+      </div>
+    </div>
+
+    <div class="detail-tabs">
+      <button class="tab-btn active" onclick="showTab('specs', this)">Specifikace</button>
+      <button class="tab-btn" onclick="showTab('history', this)">Historie</button>
+      <button class="tab-btn" onclick="showTab('facts', this)">Zajímavosti</button>
+      <button class="tab-btn" onclick="showTab('models', this)">Modely</button>
+    </div>
+
+    <div class="detail-content">
+      <div id="tab-specs" class="tab-panel active">
+        <div class="specs-grid">
+          <div class="spec-card"><div class="spec-card-icon">⚙️</div><div class="spec-card-lbl">Motor</div><div class="spec-card-val">${g.engine}</div><div class="spec-card-sub">${g.displacement}</div></div>
+          <div class="spec-card"><div class="spec-card-icon">💪</div><div class="spec-card-lbl">Max. výkon</div><div class="spec-card-val">${g.power}</div></div>
+          <div class="spec-card"><div class="spec-card-icon">⚖️</div><div class="spec-card-lbl">Hmotnost</div><div class="spec-card-val">${g.weight}</div></div>
+          <div class="spec-card"><div class="spec-card-icon">🚀</div><div class="spec-card-lbl">0–100 km/h</div><div class="spec-card-val">${g.zeroToHundred}</div></div>
+          <div class="spec-card"><div class="spec-card-icon">🏁</div><div class="spec-card-lbl">Max. rychlost</div><div class="spec-card-val">${g.topSpeed}</div></div>
+          <div class="spec-card"><div class="spec-card-icon">🔧</div><div class="spec-card-lbl">Pohon</div><div class="spec-card-val">${g.drivetrain}</div></div>
+          <div class="spec-card"><div class="spec-card-icon">💧</div><div class="spec-card-lbl">Chlazení</div><div class="spec-card-val">${g.cooling}</div></div>
+          <div class="spec-card"><div class="spec-card-icon">📅</div><div class="spec-card-lbl">Výroba</div><div class="spec-card-val">${g.years}</div></div>
+        </div>
+      </div>
+
+      <div id="tab-history" class="tab-panel">
+        <div class="history-text">${g.history}</div>
+      </div>
+
+      <div id="tab-facts" class="tab-panel">
+        <ul class="fact-list">${factsHtml}</ul>
+      </div>
+
+      <div id="tab-models" class="tab-panel">
+        <div class="model-list">${modelsHtml}</div>
+      </div>
+    </div>
+  `;
+
+  showScreen('detail');
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ========== SCREENS ==========
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (name === 'learn' || name === 'detail') {
+    document.querySelectorAll('.nav-btn')[0].classList.add('active');
+  } else if (name === 'quiz') {
+    document.querySelectorAll('.nav-btn')[1].classList.add('active');
+    resetQuizUI();
+  }
+  window.scrollTo(0, 0);
+}
+
+// ========== QUIZ ==========
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function resetQuizUI() {
+  document.getElementById('quiz-start').style.display = 'block';
+  document.getElementById('quiz-game').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+}
+
+function startQuiz() {
+  const questions = shuffle(ALL_QUESTIONS).slice(0, 15);
+  quizState = { questions, current: 0, correct: 0, wrong: 0, answered: false };
+  document.getElementById('quiz-start').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+  document.getElementById('quiz-game').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const { questions, current } = quizState;
+  const q = questions[current];
+  const total = questions.length;
+  const pct = (current / total) * 100;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  const optsHtml = q.opts.map((o, i) => `
+    <button class="quiz-option" onclick="answerQuestion(${i})" id="opt-${i}">
+      <span class="opt-letter">${letters[i]}</span>
+      ${o}
+    </button>
+  `).join('');
+
+  document.getElementById('quiz-game').innerHTML = `
+    <div class="quiz-progress">
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <span class="progress-text">${current + 1} / ${total}</span>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-cat">${q.cat}</div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-options">${optsHtml}</div>
+    </div>
+    <div id="quiz-feedback" style="display:none">
+      <div class="quiz-explain" id="quiz-explain-text"></div>
+      <button class="btn-next" onclick="nextQuestion()">${current + 1 < total ? 'Další otázka →' : 'Zobrazit výsledky'}</button>
+    </div>
+  `;
+}
+
+function answerQuestion(idx) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+
+  const q = quizState.questions[quizState.current];
+  const correct = q.ans;
+  const isCorrect = idx === correct;
+
+  if (isCorrect) {
+    quizState.correct++;
+    totalScore += 10;
+  } else {
+    quizState.wrong++;
+  }
+
+  document.querySelectorAll('.quiz-option').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === idx && !isCorrect) btn.classList.add('wrong');
+  });
+
+  const feedback = document.getElementById('quiz-feedback');
+  const explain = document.getElementById('quiz-explain-text');
+  explain.innerHTML = `<strong>${isCorrect ? '✅ Správně!' : '❌ Špatně.'}</strong> ${q.exp}`;
+  feedback.style.display = 'block';
+
+  updateScoreBadge();
+}
+
+function nextQuestion() {
+  quizState.current++;
+  quizState.answered = false;
+
+  if (quizState.current >= quizState.questions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  const { correct, wrong, questions } = quizState;
+  const total = questions.length;
+  const pct = Math.round((correct / total) * 100);
+
+  let icon = '🏆', msg = '';
+  if (pct >= 90) { icon = '🏆'; msg = 'Vynikající! Jste skutečný expert na Porsche 911. Vědomosti na úrovni.'; }
+  else if (pct >= 70) { icon = '🥈'; msg = 'Skvělý výsledek! Máte solidní znalosti. Pár věcí k doplnění zbývá.'; }
+  else if (pct >= 50) { icon = '🥉'; msg = 'Dobrý základ. Projděte si sekci Generace a zapamatujte si klíčové modely.'; }
+  else { icon = '📚'; msg = 'Je co zlepšovat. Přečtěte si karty generací a zkuste to znovu!'; }
+
+  document.getElementById('quiz-game').style.display = 'none';
+  const resDiv = document.getElementById('quiz-results');
+  resDiv.style.display = 'block';
+  resDiv.innerHTML = `
+    <div class="quiz-results">
+      <div class="result-icon">${icon}</div>
+      <div class="result-score">${correct}<span>/${total}</span></div>
+      <div class="result-label">${pct} % správně</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-breakdown">
+        <div class="rb-item"><div class="rb-num green">${correct}</div><div class="rb-lbl">Správně</div></div>
+        <div class="rb-item"><div class="rb-num red">${wrong}</div><div class="rb-lbl">Špatně</div></div>
+        <div class="rb-item"><div class="rb-num">${totalScore}</div><div class="rb-lbl">Body celkem</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-primary" onclick="startQuiz()">Hrát znovu</button>
+        <button class="btn-next" style="min-width:140px" onclick="showScreen('learn')">Studovat</button>
+      </div>
+    </div>
+  `;
+}
+
+function updateScoreBadge() {
+  document.getElementById('score-badge').textContent = `🏆 ${totalScore} bodů`;
+}
+
+// ========== INIT ==========
+renderGenGrid();
+</script>
+</body>
+</html>
